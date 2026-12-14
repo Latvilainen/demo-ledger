@@ -1,5 +1,7 @@
 # demo-ledger
 
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 One row per run. No exceptions.
 
 **The format is the product — the numbers are synthetic.** Every row in
@@ -55,7 +57,7 @@ A row is not a status report. It is the record that lets you compute:
 
 [goal-guardian](https://github.com/Latvilainen/goal-guardian)'s
 `fast_goal_closeout.py` emits exactly this shape for single-shot runs, with
-`?` cells left honest:
+`?` cells left honest (run from a goal-guardian checkout):
 
 ```bash
 python3 scripts/fast_goal_closeout.py \
@@ -76,6 +78,10 @@ Those cells stay `?` — that is the format working, not the format failing.
    required.
 3. When you have ten rows, sum the pass rate and the token column. That is
    your baseline. Recompute after any harness change.
+
+---
+
+**Part of the loop:** [goal-guardian](https://github.com/Latvilainen/goal-guardian) — produces the verdict hash in each row · [goal-contract](https://github.com/Latvilainen/goal-contract) — the format the gates come from · [delm](https://github.com/Latvilainen/delm) — the engine that runs the waves.
 
 ## License
 

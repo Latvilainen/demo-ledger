@@ -22,6 +22,18 @@ A row is not a status report. It is the record that lets you compute:
 - What an agent-minute and an agent-token cost you, per run, per wave.
 - Whether a change to the harness moved any of the above.
 
+## From run to row
+
+```mermaid
+flowchart LR
+    R["a run ends"] --> W["one row<br/>written the same day<br/>12 columns · unknown stays ?"]
+    W --> L[("LEDGER.md")]
+    L --> Q1["pass rate<br/>first-pass %"]
+    L --> Q2["failure classes<br/>what repeats"]
+    L --> Q3["cost per goal"]
+    L --> Q4["did the harness change move it?"]
+```
+
 ## The columns
 
 | Column | Meaning |

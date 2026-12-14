@@ -26,12 +26,18 @@ A row is not a status report. It is the record that lets you compute:
 
 ```mermaid
 flowchart LR
-    R["a run ends"] --> W["one row<br/>written the same day<br/>12 columns · unknown stays ?"]
-    W --> L[("LEDGER.md")]
-    L --> Q1["pass rate<br/>first-pass %"]
-    L --> Q2["failure classes<br/>what repeats"]
-    L --> Q3["cost per goal"]
-    L --> Q4["did the harness change move it?"]
+    R["a run ends"]:::goal --> W["one row<br/>written the same day<br/>12 columns · unknown stays ?"]:::board
+    W --> L[("LEDGER.md")]:::board
+    L --> Q1["pass rate<br/>first-pass %"]:::consensus
+    L --> Q2["failure classes<br/>what repeats"]:::consensus
+    L --> Q3["cost per goal"]:::consensus
+    L --> Q4["did the harness change move it?"]:::consensus
+
+    classDef goal fill:#4f46e5,stroke:#4338ca,color:#fff
+    classDef board fill:#475569,stroke:#334155,color:#fff
+    classDef consensus fill:#7c3aed,stroke:#6d28d9,color:#fff
+
+    linkStyle default stroke:#64748b,stroke-width:1.5px
 ```
 
 ## The columns

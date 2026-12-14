@@ -79,6 +79,14 @@ Those cells stay `?` — that is the format working, not the format failing.
 3. When you have ten rows, sum the pass rate and the token column. That is
    your baseline. Recompute after any harness change.
 
+## Use it with your harness
+
+No framework, no database — a markdown table. Any agent loop that can
+append a line to a file can keep it: Claude Code, a cron script, CI, your
+own runner. Hand-written rows for multi-wave runs,
+[`fast_goal_closeout.py`](https://github.com/Latvilainen/goal-guardian)
+for single-shot runs, the same twelve columns either way.
+
 ---
 
 **Part of the loop:** [goal-guardian](https://github.com/Latvilainen/goal-guardian) — produces the verdict hash in each row · [goal-contract](https://github.com/Latvilainen/goal-contract) — the format the gates come from · [delm](https://github.com/Latvilainen/delm) — the engine that runs the waves.

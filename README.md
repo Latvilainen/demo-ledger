@@ -1,0 +1,82 @@
+# demo-ledger
+
+One row per run. No exceptions.
+
+**The format is the product — the numbers are synthetic.** Every row in
+[`LEDGER.md`](LEDGER.md) is invented demo data, clearly labeled. What this
+repo ships is the practice: a single pipe-table that records every run in
+the same twelve columns, written the day the run ends.
+
+## Why one row per run
+
+"The run probably went fine" is the most expensive sentence in agent
+operations. It compounds: an unwritten cycle is a lost cycle, and after ten
+of them you cannot reconstruct what happened.
+
+A row is not a status report. It is the record that lets you compute:
+
+- What fraction of runs pass first time — and whether that is improving.
+- Which failure classes repeat (and which recovery actually works).
+- What an agent-minute and an agent-token cost you, per run, per wave.
+- Whether a change to the harness moved any of the above.
+
+## The columns
+
+| Column | Meaning |
+|---|---|
+| `date` | The day the run ended (`MM-DD`). A run finishing after midnight belongs to the day it finishes. |
+| `runId` | Unique run identifier. The duplicate guard keys on it. |
+| `suffix` | Short human name for the run's purpose. |
+| `engine` | What executed the work: `wave` (multi-wave engine) or `fast-lane` (single-shot dispatch). |
+| `goals` | Goals attempted in the run. |
+| `agents` | Agents spawned (provider-reported, not estimated). |
+| `tok` | Output tokens spent, rounded (`410k`, `1.2M`). |
+| `dur_min` | Wall-clock minutes. |
+| `verdict` | `pass` / `fail` + the gate tally and any verdict hash, quoted verbatim. |
+| `remediations` | Rounds of fix-and-rerun, with the reason kept short. |
+| `telemetry` | Pointer to the raw trace (journal dir / run record). Raw traces beat summaries. |
+| `notes` | One honest sentence. Post-mortems welcome. |
+
+## The laws
+
+1. **Written the day the run ends.** A row written later is a summary, and
+   summaries drift.
+2. **`?` beats a guess.** If you did not observe a cell, it stays `?`.
+   An invented number poisons every curve computed from the ledger.
+3. **The verdict is quoted, not paraphrased.** If the verifier produced a
+   hash, the hash appears in the row. A rollup without the independent
+   verifier's hash is a rumor.
+4. **A completed run is all-pass, even if failure strings were quoted
+   along the way.** Completion outranks failure signatures.
+5. **Failures are recorded as classes.** `provider-abort`, `provider-429`,
+   `timeout`, `gate-fail` — so the same class can be counted and routed.
+
+## Emitting rows
+
+[goal-guardian](https://github.com/Latvilainen/goal-guardian)'s
+`fast_goal_closeout.py` emits exactly this shape for single-shot runs, with
+`?` cells left honest:
+
+```bash
+python3 scripts/fast_goal_closeout.py \
+  --goal goal.json --run-id demo-run-001 --ledger LEDGER.md
+```
+
+```markdown
+| 01-09 | demo-run-001 | health-probe | fast-lane | ? | ? | ? | ? | pass guardian=<64-hex> | — | closeout via fast_goal_closeout | single-shot run |
+```
+
+Single-shot runs have no engine telemetry for goals/agents/tokens/duration.
+Those cells stay `?` — that is the format working, not the format failing.
+
+## Adopting it
+
+1. Copy [`LEDGER.md`](LEDGER.md) (header + separator) into your repo.
+2. Append one row when each run ends. Markdown pipes only — no tooling
+   required.
+3. When you have ten rows, sum the pass rate and the token column. That is
+   your baseline. Recompute after any harness change.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
